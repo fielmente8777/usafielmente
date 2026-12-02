@@ -19,7 +19,7 @@ export default function Whatsapp() {
       </a>
       <a
         id="whatsapp-button"
-        href={"https://wa.me/+919501868775?text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency"}
+        href={"https://wa.me/15558476687?text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency"}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

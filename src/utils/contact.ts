@@ -7,7 +7,7 @@ export const contacts = {
     "+91 95018 68775",
   ],
   WhatsAppCta:
-    "https://wa.me/+919501868775?text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency",
+    "https://wa.me/15558476687?text=Hello+I+would+like+to+know+more+about+Fielmente+Hospitality+Marketing+Agency",
   addressesInIndia: [
     {
       address:

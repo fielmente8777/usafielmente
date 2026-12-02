@@ -1,5 +1,4 @@
 "use client";
-import { usePathname } from "next/navigation";
 
 import axios from "axios";
 import { markLeadSubmitted } from "@/lib/leadPrompt";
@@ -244,9 +243,7 @@ const PopUpForm1 = () => {
     },
   ];
 
-  const pathname = usePathname();
-  const ukno = "+447438375533";
-  const indNo = "+918178939108";
+  const whatsappNo = "15558476687";
 
   return (
     <form
@@ -303,7 +300,7 @@ const PopUpForm1 = () => {
 
       <Link
         target="_blank"
-        href={`https://wa.me/${pathname === "/uk" ? ukno : indNo}`}
+        href={`https://wa.me/${whatsappNo}`}
         className="text-blue-dark flex items-center justify-center gap-1 text-md font-semibold px-8 py-2 duration-300 active:scale-75 hover:scale-105 group"
       >
         <span className="mr-2">
