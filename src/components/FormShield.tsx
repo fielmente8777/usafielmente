@@ -81,7 +81,8 @@ export default function FormShield() {
         </label>
       </div>
       <input ref={started} type="hidden" name={STARTED_FIELD} defaultValue="" />
-      {SITE_KEY && <div ref={box} />}
+      {/* Turnstile box: a full-width last row, so it never takes a column of a one-line form. */}
+      {SITE_KEY && <div ref={box} className="empty:hidden" style={{ gridColumn: "1 / -1", order: 99, width: "100%" }} />}
     </>
   );
 }
