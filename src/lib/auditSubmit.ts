@@ -1,7 +1,13 @@
 import { auditDescription, type AuditSubmission } from "./auditOffer";
+import { postLead } from "./postLead";
+
+// Goes through /api/lead, which drops bot submissions before they reach the destination.
 export async function submitAudit(data: AuditSubmission): Promise<{ ok: boolean; message?: string }> {
-  if (new FormData(data.form).get("company_website")) return { ok: true };
-  const response = await fetch("https://nexon.eazotel.com/eazotel/addcontacts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ Domain: "fielmente", Name: data.name, email: data.email, Contact: data.countryCode + data.phone, Description: auditDescription(data), created_from: "webform", source_url: window.location.href }), signal: AbortSignal.timeout(20000) });
-  const result = await response.json().catch(() => ({}));
-  return { ok: response.ok && result.Status === true };
+  const { data: answer } = await postLead(
+    "crm",
+    { Name: data.name, email: data.email, Contact: data.countryCode + data.phone, Description: auditDescription(data), source_url: window.location.href },
+    data.form,
+    { name: data.name, email: data.email, countryCode: data.countryCode, phone: data.phone },
+  );
+  return { ok: answer.Status, message: answer.Status ? undefined : answer.message };
 }
