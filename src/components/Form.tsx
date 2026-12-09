@@ -1,8 +1,9 @@
 "use client";
+import FormShield from "@/components/FormShield";
+import { postLead } from "@/lib/postLead";
 import { useRouter } from "next/navigation";
 
 import { FillMail, FillMessage, FillPhone, FillUser } from "@/utils/icons";
-import axios from "axios";
 import { markLeadSubmitted } from "@/lib/leadPrompt";
 import React, { useState } from "react";
 import { countries } from "@/utils/countryCode";
@@ -50,10 +51,7 @@ const Form = () => {
     }
 
     try {
-      const { data } = await axios.post(
-        `https://nexon.eazotel.com/eazotel/addcontacts`,
-        // `https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/7lHAUjtz#generic-webhook`,
-        {
+      const { data } = await postLead("crm", {
           Domain: "fielmente",
           email: userEmail,
           Name: userName,
@@ -65,13 +63,7 @@ const Form = () => {
           // name: userName,
           // phone: `${countryCode}${userPhone}`,
           // message: userMessage,
-        },
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+        }, e.currentTarget, { name: userName, email: userEmail, countryCode, phone: userPhone, message: userMessage });
 
       // if (data.success) {
         if (data?.Status) {
@@ -174,6 +166,7 @@ const Form = () => {
       onSubmit={handleSubmit}
       className="flex flex-col gap-4 max-md:px-4 p-6 max-md:mt-6 text-base rounded-lg lg:max-w-[24.875rem] w-full bg-[#F5F5F5]"
     >
+      <FormShield />
       <h2 className="text-xl lg:text-[1.8rem]/[2.5rem] font-normal text-blue-dark">
         Get A <b className="capitalize">FREE</b> Consultation!
       </h2>
